@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the interactive Fall of Heroes 2026 fighter win/loss progression. Toggle fighters, compare progress and inspect match results.">
+<title>Fall of Heroes — Interactive Fighter Progression</title>
+<style>
+:root{color-scheme:dark;--bg:#141414;--fg:#f1f1f1;--muted:#bdbdbd;--border:#555}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:1820px;margin:0 auto;padding:22px clamp(10px,2.5vw,34px) 18px}
+header{text-align:center;margin:0 0 18px}h1{font-size:clamp(21px,2.25vw,30px);font-weight:700;margin:0 0 5px;line-height:1.25}
+header p{font-size:14px;margin:0;color:#d7d7d7}
+.stage-selector{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}.stage-selector .stage-label{font-size:14px;color:var(--muted);margin-right:4px}.stage-selector button[aria-pressed="true"]{background:#e8e8e8;color:#151515;border-color:#e8e8e8;font-weight:650}.stage-selector button:disabled{opacity:.62;cursor:wait}.stage-selector button span{font-size:12px;opacity:.76;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+button,.fit{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:#242424;color:var(--fg);padding:7px 12px;border-radius:5px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+button:hover,.fit:hover{background:#343434}button:focus-visible,.fit:focus-within{outline:2px solid #90caff;outline-offset:2px}
+.fit input{margin:0;accent-color:#d9d9d9}
+.count{font-size:14px;color:var(--muted);margin-left:auto}
+.legend-help{font-size:14px;color:var(--muted);margin:8px 0 0}
+#plot{height:max(760px,78vh);min-width:0;width:100%}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+footer p{margin:0 0 4px} #status{color:#d1d1d1;text-align:center;padding:30px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{padding:14px 9px}header{margin-bottom:14px}.toolbar{gap:7px}#plot{height:1020px}.count{margin-left:0}}
+@media(max-width:475px){#plot{height:1120px}.fit,button{font-size:13px;padding:6px 9px}.count{flex-basis:100%}.legend-help{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Fall of Heroes — All Fighters’ Win/Loss Progression</h1><p id="stage-summary" aria-live="polite">October 15 – December 20, 2026 · 1,291 games · 30 fighters</p></header>
+<section aria-label="Interactive fighter progression">
+<div class="stage-selector" role="group" aria-label="Tournament stage">
+  <span class="stage-label">Stage</span>
+  <button type="button" data-stage="all" aria-pressed="true">All games <span id="all-number">1,291</span></button>
+  <button type="button" data-stage="group" aria-pressed="false">Group stage <span id="group-number">996</span></button>
+  <button type="button" data-stage="bracket" aria-pressed="false">Bracket stage <span id="bracket-number">295</span></button>
+</div>
+<div class="toolbar">
+<button id="showAll" type="button">Show all</button>
+<button id="hideAll" type="button">Hide all</button>
+<label class="fit"><input id="fit" type="checkbox"> Fit visible fighters</label>
+<span class="count" id="count" aria-live="polite">30 of 30 fighters shown</span>
+</div>
+<p class="legend-help">Each stage starts at zero. Click a fighter in the legend to hide or show their line; double-click to isolate.</p>
+<div id="status" role="status">Loading the chart…</div>
+<div id="plot" aria-label="Plotly interactive win-loss progression graph"></div>
+</section>
+<footer><p>Each game moves the winner up (+1) and the loser down (−1). Arrows show results; spaced symbols identify fighters.</p>
+<p>Hover over a game to see its result. Drag to zoom; double-click the plot to reset.</p></footer>
+</main>
+<script src="plotly.js"></script>
+<script src="data.js"></script>
+<script src="chart.js"></script>
+</body>
+</html>
